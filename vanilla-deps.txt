@@ -1,0 +1,14 @@
+# checked: 42.22.2
+# Explosive Wall Damage: walls, doors, windows, barricades take blast damage (OnThrowableExplode)
+event	Events.OnThrowableExplode	every IsoTrap.triggerExplosion (thrown, placed, our Explosives.blast); args (trap, square)
+java-call	LosUtil.lineClear(cell,x0,y0,z0,x1,y1,z1,false)	result read by tostring(): Clear, ClearThroughOpenDoor, ClearThroughWindow, ClearThroughClosedDoor, Blocked
+java-call	IsoDoor:getHealth/setHealth/destroy/getNorth
+java-call	IsoWindow:isSmashed/smashWindow/getNorth
+java-call	IsoGridSquare:transmitRemoveItemFromSquare	wall removal, same as the sledgehammer (ISDestroyStuffAction)
+assume	IsoTrap explosion	hurts characters only (no walls/doors/vehicles); Rand(power/20, power/10), no falloff (IsoTrap decompiled 42.22.2)
+assume	IsoDoor health	WeakWooden 500, StrongWooden 800, forceLocked 2000, fences 100 (IsoDoor decompiled 42.22.2); bomb damage subtracts from it
+assume	wall MaterialType	tile property names Glass, Wood, Plaster, Wood_Solid, Brick, Cinderblock, Metal*, Stone, Concrete (newtiledefinitions.tiles.txt)
+assume	wall flags	WallN, WallW, WallNW, DoorWallN/W (door frames are skipped)
+java-call	IsoThumpable:isDoor / isWindow / getHealth / setHealth / destroy / getNorth	player-built walls, doors, windows take blast damage on their own health
+java-call	IsoBarricade:Damage / getHealth / getNumPlanks, IsoDoor/IsoWindow/IsoThumpable:getBarricadeOnSameSquare / getBarricadeOnOppositeSquare, IsoBarricade.AddBarricadeToObject (tests)
+assume	IsoBarricade health	planks 1000 each, metal 5000 (decompiled 42.22.2); getHealth() = outermost plank only; Damage() hits one plank per call

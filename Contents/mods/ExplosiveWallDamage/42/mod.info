@@ -1,0 +1,8 @@
+name=Explosive Wall Damage
+id=ExplosiveWallDamage
+description=Explosions break walls, doors, windows and barricades by material, so bombs can breach like a sledgehammer.
+poster=poster.png
+author=TalkingHand
+url=https://github.com/TalkingHand/ExplosiveWallDamage
+modversion=1.0.0
+versionMin=42.0
