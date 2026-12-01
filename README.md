@@ -34,12 +34,12 @@ Walls without a material use 600 indoors and 2,000 outdoors.
 
 ## Works well with
 
-- [Fuel Explosions](https://github.com/TalkingHand/FuelExplosions): cars, gas pumps and fuel cans that explode in fire break walls too.
+- [Fuel Explosions](https://steamcommunity.com/sharedfiles/filedetails/?id=3848966544): cars, gas pumps and fuel cans that explode in fire break walls too.
 - [Structural Collapse](https://steamcommunity.com/sharedfiles/filedetails/?id=3837209498): blow out the ground floor walls and the floors above come down.
 
 ## Install
 
-- Steam Workshop: link added after the first upload.
+- Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3848966457
 - Manual: copy `Contents/mods/ExplosiveWallDamage` into `%USERPROFILE%\Zomboid\mods\`.
 
 ## Compatibility
